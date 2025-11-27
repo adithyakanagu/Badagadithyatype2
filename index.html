@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Badaga / Badugu Script Typing</title>
+  <style>
+    @font-face {
+      font-family: 'KBaduga3';
+      src: url('KBaduga3.ttf') format('truetype');
+      font-weight: normal;
+      font-style: normal;
+    }
+
+    :root {
+      --bg:#f7f8fb;
+      --card:#ffffff;
+      --muted:#6b7280;
+      --accent:#0f172a;
+      --input-bg:#ffffff;
+      --input-border:#d0d4dd;
+      --key-bg:#ffffff;
+      --key-border:#8b9199;
+      --text:#000;
+    }
+
+    .dark-mode {
+      --bg:#0f0f10;
+      --card:#1b1c1e;
+      --muted:#9ca3af;
+      --accent:#f8fafc;
+      --input-bg:#2a2b2e;
+      --input-border:#3f4147;
+      --key-bg:#2a2b2e;
+      --key-border:#4b4d55;
+      --text:#f8fafc;
+    }
+
+    body {
+      font-family:system-ui,Segoe UI,Roboto,Helvetica,Arial;
+      background:var(--bg);
+      margin:0;
+      padding:28px;
+      color:var(--text);
+      transition:0.3s;
+    }
+
+    .container{max-width:1100px;margin:0 auto;}
+    header{display:flex;align-items:center;gap:16px;margin-bottom:18px}
+    h1{margin:0;font-size:20px;color:var(--text);}
+    p.lead{margin:0;color:var(--muted);font-size:13px}
+
+    .card{
+      background:var(--card);
+      padding:18px;
+      border-radius:12px;
+      box-shadow:0 6px 18px rgba(15,23,42,0.06);
+      transition:0.3s;
+    }
+
+    .preview{
+      min-height:220px;
+      border:1px dashed var(--input-border);
+      border-radius:8px;
+      padding:16px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      margin-bottom:18px;
+      background:var(--input-bg);
+      color:var(--text);
+      transition:0.3s;
+    }
+
+    .preview .text{
+      font-family:'KBaduga3', system-ui;
+      font-size:34px;
+      line-height:1.4;
+      text-align:center;
+      color:var(--text);
+    }
+
+    textarea{display:none !important;}
+
+    .controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+    button{
+      border:0;
+      padding:10px 14px;
+      border-radius:8px;
+      background:#0b5fff;
+      color:white;
+      cursor:pointer;
+    }
+    button.ghost{
+      background:transparent;
+      color:#0b5fff;
+      border:1px solid #dbe6ff;
+    }
+
+    .kbd-wrap{margin-top:18px}
+    .kbd-tabs{display:flex;gap:8px;margin-bottom:12px}
+    .kbd-tabs button{
+      padding:8px 12px;
+      border-radius:8px;
+      border:1px solid var(--key-border);
+      background:var(--key-bg);
+      cursor:pointer;
+      color:var(--text);
+    }
+
+    .keyboard{display:flex;flex-wrap:wrap;gap:8px}
+    .key{
+      padding:10px 14px;
+      border:1px solid var(--key-border);
+      border-radius:8px;
+      background:var(--key-bg);
+      cursor:pointer;
+      min-width:46px;
+      min-height:44px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-family:'KBaduga3',sans-serif !important;
+      font-size:20px;
+      color:var(--text);
+    }
+    .key.wide{min-width:96px}
+    .key.operator{
+      background:#646e8d;
+      border-color:#c7ddff;
+      color:white;
+    }
+
+    #themeToggle{
+      float:right;
+      margin-bottom:12px;
+      padding:8px 14px;
+      background:#0b5fff;
+      color:white;
+      border-radius:8px;
+      cursor:pointer;
+      border:0;
+    }
+  </style>
+</head>
+<body>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+  <div class="container">
+
+    <button id="themeToggle">🌙 / ☀️</button>
+
+    <header>
+      <div class="logo" style="width:56px;height:56px;background:linear-gradient(135deg,#eef2ff,#f0fdf4);border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:700;color:#0b5fff">KB</div>
+      <div>
+        <h1>Badaga / Badugu script typing</h1>
+        <p class="lead">CREATED BY ADITHYA KANAGU FOR BADUGU SCRIPT BY SIR YOGESH RAJ KADASOLEY.</p>
+      </div>
+    </header>
+
+    <div class="card">
+
+      <label><strong>Preview (uses KBaduga3.ttf)</strong></label>
+      <div class="preview" id="preview">
+        <div class="text" id="previewText">$ल्लागु कैमुगिगे</div>
+      </div>
+
+      <textarea id="inputText"></textarea>
+
+      <div class="controls">
+        <button id="copyPreview">Copy preview to clipboard</button>
+        <button class="ghost" id="downloadPng">Download preview as PNG</button>
+        <button class="ghost" id="downloadTxt">Download as .txt</button>
+        <button class="ghost" id="clearBtn">Clear</button>
+      </div>
+
+      <div class="kbd-wrap">
+        <div class="kbd-tabs">
+          <button data-tab="vowels">Vowels</button>
+          <button data-tab="cons">Consonants</button>
+          <button data-tab="matras">Matras (vowel symbols)</button>
+          <button data-tab="akshara">Numbers</button>
+        </div>
+
+        <div id="keyboard" class="keyboard"></div>
+      </div>
+
+      <footer>…</footer>
+    </div>
+  </div>
+
+<script>
+/* DARK MODE */
+if(localStorage.getItem("theme")==="dark"){
+  document.body.classList.add("dark-mode");
+}
+themeToggle.onclick = ()=>{
+  document.body.classList.toggle("dark-mode");
+  localStorage.setItem("theme",
+    document.body.classList.contains("dark-mode")?"dark":"light"
+  );
+};
+
+/* Typing logic */
+const ta = document.getElementById("inputText");
+const previewText = document.getElementById("previewText");
+
+ta.addEventListener("input", () =>
+  previewText.textContent = ta.value || "$ल्लागु कैमुगिगे"
+);
+
+clearBtn.onclick = ()=>{
+  ta.value="";
+  ta.dispatchEvent(new Event("input"));
+};
+
+copyPreview.onclick = async ()=>{
+  await navigator.clipboard.writeText(previewText.textContent);
+  alert("Copied preview!");
+};
+
+downloadTxt.onclick=()=>{
+  const blob=new Blob([previewText.textContent],{type:"text/plain"});
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download="typed-badaga.txt";
+  a.click();
+};
+
+/* 🔥 FIXED — PNG DOWNLOAD */
+downloadPng.onclick = async ()=>{
+  const node = document.getElementById("preview");
+
+  const canvas = await html2canvas(node, {
+    backgroundColor: null,
+    scale: 2
+  });
+
+  const link = document.createElement("a");
+  link.download = "preview.png";
+  link.href = canvas.toDataURL("image/png");
+  link.click();
+};
+
+/* Keyboard logic */
+const VOWELS=['अ','आ','इ','ई','उ','ऊ','$','ए','ऐ','ओ','%','औ','अं','अः'];
+const CONSONANTS=['क','ख','ग','घ','ङ','च','छ','ज','झ','ञ','ट','ठ','ड','ढ','ण','त','थ','द','ध','न','प','फ','ब','भ','म','य','र','ल','व','श','ष','स','ह','ृ'];
+const MATRAS=['ा','=','ी','ु','ू','ॅ','े','ै','ँ','ो','ौ','^','ः','्','+','`'];
+const AKSHARA_QUICK=['1','2','3','4','5','6','7','8','9','10'];
+
+const keyboard=document.getElementById("keyboard");
+document.querySelectorAll(".kbd-tabs button")
+  .forEach(btn=>btn.onclick=()=>renderTab(btn.dataset.tab));
+
+renderTab("vowels");
+
+function renderTab(tab){
+  keyboard.innerHTML="";
+  let list = tab==="vowels"?VOWELS :
+             tab==="cons"?CONSONANTS :
+             tab==="matras"?MATRAS :
+             AKSHARA_QUICK;
+
+  list.forEach(ch=>{
+    let b=document.createElement("div");
+    b.className="key";
+    b.textContent=ch;
+    b.onclick=()=>insertChar(ch);
+    keyboard.appendChild(b);
+  });
+
+  createOp("Space"," ");
+  createOp("Backspace","back");
+  createOp("Clear","clear");
+}
+
+function createOp(name,action){
+  let b=document.createElement("div");
+  b.className="key wide operator";
+  b.textContent=name;
+  b.onclick=()=>{
+    if(action===" ") insertChar(" ");
+    else if(action==="back") backspace();
+    else if(action==="clear"){ ta.value=""; ta.dispatchEvent(new Event("input")); }
+  };
+  keyboard.appendChild(b);
+}
+
+function insertChar(ch){
+  const s=ta.selectionStart,e=ta.selectionEnd;
+  ta.value=ta.value.slice(0,s)+ch+ta.value.slice(e);
+  ta.selectionStart=ta.selectionEnd=s+ch.length;
+  ta.dispatchEvent(new Event("input"));
+}
+
+function backspace(){
+  const s=ta.selectionStart,e=ta.selectionEnd;
+  if(s!==e){
+    ta.value=ta.value.slice(0,s)+ta.value.slice(e);
+    ta.selectionStart=ta.selectionEnd=s;
+  }else if(s>0){
+    let chars=[...ta.value];
+    chars.splice(s-1,1);
+    ta.value=chars.join("");
+    ta.selectionStart=ta.selectionEnd=s-1;
+  }
+  ta.dispatchEvent(new Event("input"));
+}
+</script>
+
+</body>
+</html>
